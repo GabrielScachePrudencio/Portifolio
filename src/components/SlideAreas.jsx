@@ -27,7 +27,7 @@ const VisualDados = () => (
 );
 
 const LABIRINTO = MAPAS[1].desenho;
-const BOTS = [[1, 1], [1, 4], [1, 9], [3, 11], [9, 11], [7, 6], [5, 3]];
+const BOTS = [[1, 1], [1, 4], [1, 9], [3, 11], [9, 11], [7, 5], [5, 3]];
 const VisualIA = () => (
   <svg
     viewBox={`0 0 ${LABIRINTO[0].length} ${LABIRINTO.length}`}
@@ -76,10 +76,12 @@ const AREAS = [
   },
 ];
 
-export default function SlideAreas({ ativo }) {
+export default function SlideAreas() {
   const [atual, setAtual] = useState(0);
   const [automatico, setAutomatico] = useState(!calmo);
-  const [mouseEmCima, setMouseEmCima] = useState(false);
+  const [visivel, setVisivel] = useState(false);
+  const [lendo, setLendo] = useState(false);
+  const secao = useRef(null);
   const trilho = useRef(null);
   const atualRef = useRef(0);
 
@@ -95,14 +97,20 @@ export default function SlideAreas({ ativo }) {
     ir(i);
   };
 
-  // Troca sozinho até a pessoa mexer
   useEffect(() => {
-    if (!ativo || !automatico || mouseEmCima) return undefined;
+    const io = new IntersectionObserver((v) => setVisivel(v[v.length - 1].isIntersecting), { threshold: 0.6 });
+    io.observe(secao.current);
+    return () => io.disconnect();
+  }, []);
+
+  // Troca sozinho enquanto está na tela, até a pessoa mexer. Com o mouse no texto, espera
+  useEffect(() => {
+    if (!visivel || !automatico || lendo) return undefined;
     const t = setInterval(() => {
       if (!document.hidden) ir(atualRef.current + 1);
     }, TROCA);
     return () => clearInterval(t);
-  }, [ativo, automatico, mouseEmCima]);
+  }, [visivel, automatico, lendo]);
 
   // Ao mudar o tamanho da janela, continua no mesmo slide
   useEffect(() => {
@@ -125,16 +133,14 @@ export default function SlideAreas({ ativo }) {
   };
 
   return (
-    <div
-      className="sl late"
-      role="group"
+    <section
+      id="areas"
+      ref={secao}
       aria-roledescription="carrossel"
       aria-label="Áreas que eu domino"
-      onPointerEnter={() => setMouseEmCima(true)}
-      onPointerLeave={() => setMouseEmCima(false)}
     >
       <div className="cab">
-        <p>Áreas que eu domino. Qual você quer ver?</p>
+        <h2>Áreas que eu domino. Qual você quer ver?</h2>
         <div className="pts">
           {AREAS.map((a, i) => (
             <button
@@ -158,11 +164,11 @@ export default function SlideAreas({ ativo }) {
         onScroll={aoRolar}
         onPointerDown={parar}
         onFocus={parar}
-        onWheel={parar}
+        onWheel={(e) => Math.abs(e.deltaX) > Math.abs(e.deltaY) && parar()}
       >
         {AREAS.map(({ id, cor, nome, texto, botao, Visual }) => (
           <a key={id} href={`#${id}`} style={{ "--c": cor }}>
-            <span>
+            <span onPointerEnter={() => setLendo(true)} onPointerLeave={() => setLendo(false)}>
               <b>{nome}</b>
               <span className="q">{texto}</span>
               <span className="btn">{botao}</span>
@@ -173,6 +179,6 @@ export default function SlideAreas({ ativo }) {
           </a>
         ))}
       </div>
-    </div>
+    </section>
   );
 }

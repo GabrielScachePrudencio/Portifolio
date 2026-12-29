@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useState } from "react";
 
 import Menu from "./Menu";
 import Inicio from "./Inicio";
+import SlideAreas from "./SlideAreas";
 import Web from "./web/Web";
 import Dados from "./dados/Dados";
 import IA from "./ia/IA";
@@ -35,6 +36,7 @@ export default function App() {
       <Menu />
       <main>
         <Inicio comNomePronto={destino !== ""} aoTerminar={aoTerminar} />
+        <SlideAreas />
         <Web />
         <Dados />
         <IA />

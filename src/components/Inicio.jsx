@@ -1,7 +1,6 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 
 import Retrato from "./Retrato";
-import SlideAreas from "./SlideAreas";
 
 const NOME = ["Gabriel", "Scache"];
 const TOTAL = NOME.join("").length;
@@ -96,10 +95,12 @@ export default function Inicio({ comNomePronto, aoTerminar }) {
               outro. E gosto de abrir os dados para ver o que eles dizem.
             </p>
           </div>
+          <a className="btn late" href="#areas">
+            Escolher uma área ↓
+          </a>
         </div>
         <Retrato ativo={pronto} />
       </div>
-      <SlideAreas ativo={pronto} />
     </section>
   );
 }
