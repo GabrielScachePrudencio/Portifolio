@@ -29,6 +29,7 @@ const criarPontos = () => {
 };
 
 // O retrato nasce em pontos azuis e vira a foto. Clicar alterna entre os dois.
+// Sem endereço de foto, fica só nos pontos.
 export default function criarRetrato(canvas, enderecoFoto) {
   const ctx = canvas.getContext("2d");
   const pontos = criarPontos();
@@ -40,7 +41,7 @@ export default function criarRetrato(canvas, enderecoFoto) {
   let quadro = 0;
   let humano = 0; // 0 = pontos, 1 = foto
   let alvo = 0;
-  let decidido = false;
+  let decidido = !enderecoFoto;
   let fotoPronta = false;
 
   const pedir = () => {
@@ -159,7 +160,7 @@ export default function criarRetrato(canvas, enderecoFoto) {
     fotoPronta = true;
     pedir();
   };
-  foto.src = enderecoFoto;
+  if (enderecoFoto) foto.src = enderecoFoto;
 
   const mexeu = (e) => {
     const caixa = canvas.getBoundingClientRect();
