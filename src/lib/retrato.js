@@ -2,7 +2,7 @@ import { ALTURA, LARGURA, TONS } from "../dados/retratoPontos";
 import { calmo } from "./util";
 
 const AZUL = [76, 93, 168];
-const ESPERA = 3300; // tempo em pontos azuis antes de virar foto
+const ESPERA = 2600; // tempo em pontos azuis antes de virar foto
 const DURACAO = 2200; // tempo da transformação
 
 const entre = (v) => Math.min(1, Math.max(0, v));
@@ -181,7 +181,7 @@ export default function criarRetrato(canvas, enderecoFoto) {
 
   return {
     comecar() {
-      inicio = performance.now() + 500;
+      inicio = performance.now();
       pedir();
     },
     alternar() {

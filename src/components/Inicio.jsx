@@ -1,7 +1,5 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 
-import Retrato from "./Retrato";
-
 const NOME = ["Gabriel", "Scache"];
 const TOTAL = NOME.join("").length;
 
@@ -84,7 +82,12 @@ export default function Inicio({ comNomePronto, aoTerminar }) {
               </span>
             ))}
           </h1>
-          <p className="role late">Desenvolvedor full stack</p>
+          <div className="late">
+            <p className="role">Desenvolvedor full stack</p>
+            <a className="btn" href="#areas">
+              Escolher uma área ↓
+            </a>
+          </div>
           <div className="txt late">
             <p>
               Sou de Araraquara e estudo Sistemas para Internet no IFSP. Já passei por um estágio em
@@ -95,11 +98,7 @@ export default function Inicio({ comNomePronto, aoTerminar }) {
               outro. E gosto de abrir os dados para ver o que eles dizem.
             </p>
           </div>
-          <a className="btn late" href="#areas">
-            Escolher uma área ↓
-          </a>
         </div>
-        <Retrato ativo={pronto} />
       </div>
     </section>
   );

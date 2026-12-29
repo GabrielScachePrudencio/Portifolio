@@ -1,5 +1,7 @@
 import React from "react";
 
+import Retrato from "./Retrato";
+
 const EXPERIENCIA = [
   ["11/2025 a 07/2026", "Estágio em TI, Liffe Technology", "Desenvolvimento em ASP.NET e suporte técnico, em Araraquara."],
   ["09/2024 a 08/2025", "Iniciação científica, IFSP", "Análise da evasão escolar com aprendizado de máquina."],
@@ -31,6 +33,9 @@ export default function Trajetoria() {
       <div className="in">
         <h2>Trajetória</h2>
         <div className="tj">
+          <figure className="quem">
+            <Retrato />
+          </figure>
           <Lista titulo="Experiência" itens={EXPERIENCIA} />
           <Lista titulo="Formação" itens={FORMACAO} />
         </div>
