@@ -1,17 +1,35 @@
-# 📌 Meu Portfólio
+# Portfólio de Gabriel Scache
 
-Este é o meu portfólio desenvolvido em **React**, onde apresento meus projetos e habilidades.
+Site pessoal feito em React, em uma página só. O menu lateral leva direto para cada área:
 
-![image](https://github.com/user-attachments/assets/a544f2bf-43c4-4812-a668-762f979812e7)
-![image](https://github.com/user-attachments/assets/0a6afc6e-1841-4a39-a7e3-c9023fcd7bb8)
+- **Web Back e Front:** ADRA, 2D Assessoria, 2D Multiplayer e Marketplace
+- **Dados:** lesões no futebol e evasão escolar, com gráficos interativos
+- **IA:** bots que aprendem a sair de um labirinto, com a rede neural aberta para explorar
 
+Os gráficos, o labirinto e a rede neural são feitos sem biblioteca de gráficos.
 
-- React.js
-- HTML5
-- CSS3
-- JavaScript
+## Como rodar
 
+```bash
+npm install
+npm start
+```
 
-- 📧 E-mail: [seu-email@gmail.com](mailto:seu-email@gmail.com)
-- 🔗 [LinkedIn](https://www.linkedin.com/in/seu-perfil/)
+Para gerar a versão de produção: `npm run build`.
 
+## Onde mudar cada coisa
+
+| O quê | Onde |
+|---|---|
+| Projetos web | `src/components/web/Web.jsx` |
+| Números dos projetos de dados | `src/dados/lesoes.js` e `src/dados/evasao.js` |
+| Mapas do labirinto | `src/dados/mapas.js` |
+| Skills, trajetória e contato | `src/components/` |
+| Cores e fontes | começo de `src/styles.css` |
+| Currículo | `public/Dados/Gabriel_Scache_Curriculo.pdf` |
+| Imagens | `public/imgs/portfolio/` |
+
+## Contato
+
+- E-mail: [bielscache@gmail.com](mailto:bielscache@gmail.com)
+- LinkedIn: [gabriel-scache](https://www.linkedin.com/in/gabriel-scache-5678492b0/)
